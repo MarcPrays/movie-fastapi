@@ -11,6 +11,8 @@ from userjwt import create_token, verificate_token
 from bd.database import Base, engine, get_db
 
 from routers.movie import routerMovie
+import os
+import uvicorn
 
 
 # Creamos una instancia de la aplicación FastAPI y le pasamos parámetros opcionales de configuración:
@@ -378,13 +380,31 @@ Base.metadata.create_all(bind=engine)
 # --------------- DESPLIEGUE -----------
 
 """
+---- 1ra parte ----
+
 1. Crear un repositorio en Github
 2. ejecutar en la raiz del proyecto el comando "git init"
 3. Crear el archivo .gitignore
+4. En el archivo gitignore colocar los archivos y carpetqa para que no se suba
+5. Ejecutar el comando "git add ."
+6. git commit -m "message"
+7. git remote add origin [url-repo]
+8. git push -u origin main
+
+
+-- 2da parte --
+
+1. Ejecutar el comando "python -m pip freeze > requirements.txt"
+2. en la libreria de fastapi eliminar la version para que ponga la mas actual
+3. en la libreria "annotated-types==0.6.0" colocar una version anterior
+4. importar en el archivo "main.py" la libreria llamado "import os"
+5. Escribir la siguiente linea de codigo a final del archivo main.py
 """
 
 
-
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
 
 
 
